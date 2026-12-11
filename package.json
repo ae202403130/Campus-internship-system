@@ -10,6 +10,7 @@
     "server": "node --watch server/server.js",
     "build": "vite build",
     "preview": "vite preview",
+    "prestart": "npm run build",
     "start": "node server/server.js",
     "migrate": "node server/config/migrate.js",
     "create-admin": "node server/utils/createAdmin.js",
