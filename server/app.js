@@ -13,7 +13,14 @@ const app = express();
 
 app.set('trust proxy', config.isProduction ? 1 : false);
 app.use(requestId);
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+      connectSrc: ["'self'", 'https://psgc.gitlab.io'],
+    },
+  },
+}));
 app.use(cors({ origin: config.clientUrl, credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
